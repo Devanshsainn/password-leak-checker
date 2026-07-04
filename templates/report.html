@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>CyberShield Report</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h1>🛡 CyberShield Report</h1>
+
+<h2>Overall Security Score</h2>
+
+<div class="progress">
+
+<div class="progress">
+    <div
+        id="reportScoreBar"
+        data-score="{{ result.score }}">
+    </div>
+</div>
+
+</div>
+
+<h2>{{ result.score }}/100</h2>
+
+<hr>
+
+<h2>Risk Level</h2>
+
+{% if result.risk=="Low" %}
+
+<p style="color:#22c55e;font-size:22px;">
+🟢 LOW
+</p>
+
+{% else %}
+
+<p style="color:#ef4444;font-size:22px;">
+🔴 HIGH
+</p>
+
+{% endif %}
+
+<hr>
+
+<h2>Password Status</h2>
+
+{% if result.breached %}
+
+<p style="color:#ef4444;">
+❌ Found in
+<strong>{{ result.count }}</strong>
+known breaches
+</p>
+
+{% else %}
+
+<p style="color:#22c55e;">
+✅ Not found in any known breach
+</p>
+
+{% endif %}
+
+<hr>
+
+<h2>Recommendations</h2>
+
+<ul style="text-align:left;line-height:2;">
+
+{% if result.breached %}
+
+<li>Generate a new password immediately.</li>
+
+<li>Do not reuse leaked passwords.</li>
+
+<li>Enable Multi-Factor Authentication (MFA).</li>
+
+{% else %}
+
+<li>Your password was not found in known breaches.</li>
+
+<li>Continue using unique passwords for each account.</li>
+
+<li>Consider a password manager.</li>
+
+{% endif %}
+
+</ul>
+
+<br>
+
+<a href="/">
+
+<button class="primary-btn">
+
+Check Another Password
+
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

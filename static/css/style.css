@@ -182,7 +182,7 @@ button{
 
     background:#ef4444;
 
-    transition:.4s;
+    transition:width .4s ease;
 
 }
 

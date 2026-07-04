@@ -182,3 +182,14 @@ copyBtn.addEventListener("click",()=>{
     },1500);
 
 });
+// ===============================
+// Report Page Progress Bar
+// ===============================
+
+const reportBar = document.getElementById("strengthBar");
+
+if (reportBar && reportBar.dataset.score) {
+
+    reportBar.style.width = reportBar.dataset.score + "%";
+
+}
