@@ -61,3 +61,48 @@ function update(element, state, label) {
         : "❌ " + label;
 
 }
+
+const generateBtn = document.getElementById("generateBtn");
+const copyBtn = document.getElementById("copyBtn");
+const generatedPassword = document.getElementById("generatedPassword");
+const lengthInput = document.getElementById("lengthInput");
+
+const charset =
+"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=[]{}|;:,.<>?";
+
+generateBtn.addEventListener("click", generatePassword);
+copyBtn.addEventListener("click", copyPassword);
+
+function generatePassword() {
+
+    let password = "";
+
+    const length = parseInt(lengthInput.value);
+
+    for(let i = 0; i < length; i++){
+
+        const random = Math.floor(Math.random() * charset.length);
+
+        password += charset[random];
+
+    }
+
+    generatedPassword.value = password;
+
+}
+
+function copyPassword(){
+
+    if(generatedPassword.value === "") return;
+
+    navigator.clipboard.writeText(generatedPassword.value);
+
+    copyBtn.textContent = "Copied!";
+
+    setTimeout(()=>{
+
+        copyBtn.textContent = "Copy";
+
+    },1500);
+
+}
