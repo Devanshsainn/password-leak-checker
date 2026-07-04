@@ -3,70 +3,110 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Password Leak Checker</title>
+    <title>CyberShield - Password Security Analyzer</title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
 <div class="container">
 
-    <h1>🛡 Password Leak Checker</h1>
+    <header>
+        <h1>🛡 CyberShield</h1>
+        <p>
+            Analyze password strength and check whether your password has appeared
+            in known data breaches using the Have I Been Pwned API.
+        </p>
+    </header>
 
-    <p class="subtitle">
-        Check whether your password has appeared in known data breaches without exposing it.
-    </p>
+    <!-- Password Checker -->
 
     <div class="card">
 
-        <div class="password-box">
+        <h2>Password Leak Checker</h2>
 
-            <input
-                type="password"
-                id="password"
-                placeholder="Enter Password">
+        <form action="/check" method="POST">
 
-            <button id="togglePassword">👁</button>
+            <div class="password-box">
 
-        </div>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required>
 
-        <button id="checkBtn">
-            Check Password
-        </button>
+                <button
+                    type="button"
+                    id="togglePassword">
+                    👁
+                </button>
 
-        <h3>Password Strength</h3>
+            </div>
+
+            <button
+                class="primary-btn"
+                type="submit">
+                Check Password
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Password Strength -->
+
+    <div class="card">
+
+        <h2>Password Strength</h2>
 
         <div class="progress">
+
             <div id="strengthBar"></div>
+
         </div>
 
-        <p id="strengthText">No Password</p>
+        <h3 id="strengthText">No Password</h3>
 
         <div class="checklist">
 
             <p id="length">❌ 12+ Characters</p>
-            <p id="upper">❌ Uppercase</p>
-            <p id="lower">❌ Lowercase</p>
+            <p id="upper">❌ Uppercase Letter</p>
+            <p id="lower">❌ Lowercase Letter</p>
             <p id="number">❌ Number</p>
             <p id="symbol">❌ Special Character</p>
 
         </div>
 
-        <hr>
+    </div>
 
-        <h3>Generate Secure Password</h3>
+    <!-- Password Generator -->
+
+    <div class="card">
+
+        <h2>Secure Password Generator</h2>
 
         <div class="generator">
 
+            <label>Password Length</label>
+
             <input
-                type="number"
                 id="lengthInput"
+                type="number"
                 value="16"
                 min="8"
                 max="32">
 
-            <button id="generateBtn">
-                Generate
+            <button
+                class="primary-btn"
+                type="button"
+                id="generateBtn">
+
+                Generate Password
+
             </button>
 
         </div>
@@ -78,8 +118,12 @@
                 id="generatedPassword"
                 readonly>
 
-            <button id="copyBtn">
+            <button
+                type="button"
+                id="copyBtn">
+
                 Copy
+
             </button>
 
         </div>

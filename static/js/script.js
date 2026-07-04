@@ -1,6 +1,12 @@
+// ===============================
+// Elements
+// ===============================
+
 const password = document.getElementById("password");
-const bar = document.getElementById("strengthBar");
-const text = document.getElementById("strengthText");
+const togglePassword = document.getElementById("togglePassword");
+
+const strengthBar = document.getElementById("strengthBar");
+const strengthText = document.getElementById("strengthText");
 
 const length = document.getElementById("length");
 const upper = document.getElementById("upper");
@@ -8,9 +14,40 @@ const lower = document.getElementById("lower");
 const number = document.getElementById("number");
 const symbol = document.getElementById("symbol");
 
+const generateBtn = document.getElementById("generateBtn");
+const copyBtn = document.getElementById("copyBtn");
+const generatedPassword = document.getElementById("generatedPassword");
+const lengthInput = document.getElementById("lengthInput");
+
+// ===============================
+// Show / Hide Password
+// ===============================
+
+togglePassword.addEventListener("click", () => {
+
+    if(password.type === "password"){
+
+        password.type = "text";
+        togglePassword.textContent = "🙈";
+
+    }
+
+    else{
+
+        password.type = "password";
+        togglePassword.textContent = "👁";
+
+    }
+
+});
+
+// ===============================
+// Strength Checker
+// ===============================
+
 password.addEventListener("input", checkStrength);
 
-function checkStrength() {
+function checkStrength(){
 
     const value = password.value;
 
@@ -22,39 +59,58 @@ function checkStrength() {
     const hasNumber = /\d/.test(value);
     const hasSymbol = /[^A-Za-z0-9]/.test(value);
 
-    update(length, hasLength, "12+ Characters");
-    update(upper, hasUpper, "Uppercase");
-    update(lower, hasLower, "Lowercase");
-    update(number, hasNumber, "Number");
-    update(symbol, hasSymbol, "Special Character");
+    update(length,hasLength,"12+ Characters");
+    update(upper,hasUpper,"Uppercase");
+    update(lower,hasLower,"Lowercase");
+    update(number,hasNumber,"Number");
+    update(symbol,hasSymbol,"Special Character");
 
-    if (hasLength) score += 20;
-    if (hasUpper) score += 20;
-    if (hasLower) score += 20;
-    if (hasNumber) score += 20;
-    if (hasSymbol) score += 20;
+    if(hasLength) score+=20;
+    if(hasUpper) score+=20;
+    if(hasLower) score+=20;
+    if(hasNumber) score+=20;
+    if(hasSymbol) score+=20;
 
-    bar.style.width = score + "%";
+    strengthBar.style.width = score + "%";
 
-    if (score <= 20) {
-        bar.style.background = "#ef4444";
-        text.textContent = "Weak";
-    } else if (score <= 40) {
-        bar.style.background = "#f97316";
-        text.textContent = "Fair";
-    } else if (score <= 60) {
-        bar.style.background = "#eab308";
-        text.textContent = "Good";
-    } else if (score <= 80) {
-        bar.style.background = "#22c55e";
-        text.textContent = "Strong";
-    } else {
-        bar.style.background = "#06b6d4";
-        text.textContent = "Excellent";
+    if(score<=20){
+
+        strengthBar.style.background="#ef4444";
+        strengthText.textContent="Weak";
+
     }
+
+    else if(score<=40){
+
+        strengthBar.style.background="#f97316";
+        strengthText.textContent="Fair";
+
+    }
+
+    else if(score<=60){
+
+        strengthBar.style.background="#eab308";
+        strengthText.textContent="Good";
+
+    }
+
+    else if(score<=80){
+
+        strengthBar.style.background="#22c55e";
+        strengthText.textContent="Strong";
+
+    }
+
+    else{
+
+        strengthBar.style.background="#06b6d4";
+        strengthText.textContent="Excellent";
+
+    }
+
 }
 
-function update(element, state, label) {
+function update(element,state,label){
 
     element.textContent = state
         ? "✅ " + label
@@ -62,47 +118,67 @@ function update(element, state, label) {
 
 }
 
-const generateBtn = document.getElementById("generateBtn");
-const copyBtn = document.getElementById("copyBtn");
-const generatedPassword = document.getElementById("generatedPassword");
-const lengthInput = document.getElementById("lengthInput");
+// ===============================
+// Password Generator
+// ===============================
 
-const charset =
-"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=[]{}|;:,.<>?";
+generateBtn.addEventListener("click",generatePassword);
 
-generateBtn.addEventListener("click", generatePassword);
-copyBtn.addEventListener("click", copyPassword);
+function randomChar(chars){
 
-function generatePassword() {
+    return chars[Math.floor(Math.random()*chars.length)];
 
-    let password = "";
+}
 
-    const length = parseInt(lengthInput.value);
+function generatePassword(){
 
-    for(let i = 0; i < length; i++){
+    const upperChars="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const lowerChars="abcdefghijklmnopqrstuvwxyz";
+    const numberChars="0123456789";
+    const symbolChars="!@#$%^&*()_+-=[]{}<>?";
 
-        const random = Math.floor(Math.random() * charset.length);
+    const allChars = upperChars+lowerChars+numberChars+symbolChars;
 
-        password += charset[random];
+    const len = parseInt(lengthInput.value);
+
+    let pass="";
+
+    pass+=randomChar(upperChars);
+    pass+=randomChar(lowerChars);
+    pass+=randomChar(numberChars);
+    pass+=randomChar(symbolChars);
+
+    while(pass.length<len){
+
+        pass+=randomChar(allChars);
 
     }
 
-    generatedPassword.value = password;
+    pass = pass
+        .split("")
+        .sort(()=>Math.random()-0.5)
+        .join("");
+
+    generatedPassword.value = pass;
 
 }
 
-function copyPassword(){
+// ===============================
+// Copy
+// ===============================
 
-    if(generatedPassword.value === "") return;
+copyBtn.addEventListener("click",()=>{
+
+    if(generatedPassword.value==="") return;
 
     navigator.clipboard.writeText(generatedPassword.value);
 
-    copyBtn.textContent = "Copied!";
+    copyBtn.textContent="Copied!";
 
     setTimeout(()=>{
 
-        copyBtn.textContent = "Copy";
+        copyBtn.textContent="Copy";
 
     },1500);
 
-}
+});

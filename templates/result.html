@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Result</title>
+</head>
+
+<body>
+
+<h1>Password Report</h1>
+
+{% if count == 0 %}
+<h2 style="color:green;">
+✅ Great! This password was NOT found in known breaches.
+</h2>
+
+{% elif count == None %}
+<h2>
+⚠ Could not contact the breach database.
+</h2>
+
+{% else %}
+<h2 style="color:red;">
+❌ This password has appeared {{ count }} times in data breaches.
+</h2>
+
+{% endif %}
+
+<a href="/">Check Another Password</a>
+
+</body>
+
+</html>
