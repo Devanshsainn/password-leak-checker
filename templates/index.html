@@ -4,13 +4,91 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Password Leak Checker</title>
-
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
+
 <body>
 
-    <h1>Password Leak Checker</h1>
-    <p>Cybersecurity Project</p>
+<div class="container">
+
+    <h1>🛡 Password Leak Checker</h1>
+
+    <p class="subtitle">
+        Check whether your password has appeared in known data breaches without exposing it.
+    </p>
+
+    <div class="card">
+
+        <div class="password-box">
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter Password">
+
+            <button id="togglePassword">👁</button>
+
+        </div>
+
+        <button id="checkBtn">
+            Check Password
+        </button>
+
+        <h3>Password Strength</h3>
+
+        <div class="progress">
+            <div id="strengthBar"></div>
+        </div>
+
+        <p id="strengthText">No Password</p>
+
+        <div class="checklist">
+
+            <p id="length">❌ 12+ Characters</p>
+            <p id="upper">❌ Uppercase</p>
+            <p id="lower">❌ Lowercase</p>
+            <p id="number">❌ Number</p>
+            <p id="symbol">❌ Special Character</p>
+
+        </div>
+
+        <hr>
+
+        <h3>Generate Secure Password</h3>
+
+        <div class="generator">
+
+            <input
+                type="number"
+                id="lengthInput"
+                value="16"
+                min="8"
+                max="32">
+
+            <button id="generateBtn">
+                Generate
+            </button>
+
+        </div>
+
+        <div class="generatedPassword">
+
+            <input
+                type="text"
+                id="generatedPassword"
+                readonly>
+
+            <button id="copyBtn">
+                Copy
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
 
 </body>
 </html>
