@@ -1,28 +1,61 @@
-from services.scoring import calculate_score, get_risk
+from services.password_checker import analyze_password
+from services.scoring import generate_score
 
 
-def test_strong_password():
-    score = calculate_score("Password123!", False)
-    assert score == 100
+def test_generate_score():
+
+    analysis = analyze_password("StrongPassword@123")
+
+    report = generate_score(analysis)
+
+    assert report["score"] >= 75
+
+    assert report["strength"] in [
+
+        "Strong",
+
+        "Excellent"
+
+    ]
 
 
 def test_weak_password():
-    score = calculate_score("abc", False)
-    assert score < 50
+
+    analysis = analyze_password("abc")
+
+    report = generate_score(analysis)
+
+    assert report["score"] < 50
 
 
-def test_breached_password():
-    score = calculate_score("Password123!", True)
-    assert score == 60
+def test_verdict_exists():
+
+    analysis = analyze_password("Password@123456")
+
+    report = generate_score(analysis)
+
+    assert "verdict" in report
 
 
-def test_low_risk():
-    assert get_risk(90) == "Low"
+def test_recommendations_type():
+
+    analysis = analyze_password("password")
+
+    report = generate_score(analysis)
+
+    assert isinstance(
+
+        report["recommendations"],
+
+        list
+
+    )
 
 
-def test_medium_risk():
-    assert get_risk(60) == "Medium"
+def test_character_counts():
 
+    analysis = analyze_password("Password@123")
 
-def test_high_risk():
-    assert get_risk(20) == "High"
+    report = generate_score(analysis)
+
+    assert "character_counts" in report

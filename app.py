@@ -1,84 +1,69 @@
-import logging
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, jsonify
 
-from services.password_checker import check_password
+from services.password_checker import analyze_password
+from services.scoring import generate_score
+
 
 app = Flask(__name__)
 
-# -----------------------------
-# Logging Configuration
-# -----------------------------
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s"
-)
 
-logger = logging.getLogger(__name__)
-
-
-# -----------------------------
-# Home Page
-# -----------------------------
 @app.route("/")
 def home():
     return render_template("index.html")
 
 
-# -----------------------------
-# Password Check Route
-# -----------------------------
-@app.route("/check", methods=["POST"])
-def check():
+@app.route("/report")
+def report():
+    return render_template("report.html")
 
-    password = request.form["password"]
 
-    # Never log the password itself!
-    logger.info("Received password breach check request")
+@app.route("/analyze", methods=["POST"])
+def analyze():
 
     try:
 
-        result = check_password(password)
+        data = request.get_json()
 
-        logger.info("Password check completed successfully")
+        if not data:
 
-        return render_template(
-            "report.html",
-            password=password,
-            result=result
-        )
+            return jsonify({
 
-    except Exception as e:
+                "error": "Request body is missing."
 
-        logger.exception("Error while checking password")
+            }), 400
 
-        return render_template(
-            "error.html",
-            message="The breach checking service is temporarily unavailable. Please try again later."
-        ), 500
+        password = data.get("password", "").strip()
 
+        if not password:
 
-# -----------------------------
-# Custom Error Pages
-# -----------------------------
-@app.errorhandler(404)
-def page_not_found(error):
-    return render_template(
-        "error.html",
-        message="404 - Page Not Found"
-    ), 404
+            return jsonify({
 
+                "error": "Password cannot be empty."
 
-@app.errorhandler(500)
-def internal_server_error(error):
-    return render_template(
-        "error.html",
-        message="500 - Internal Server Error"
-    ), 500
+            }), 400
 
+        analysis = analyze_password(password)
 
-# -----------------------------
-# Run Application
-# -----------------------------
+        result = generate_score(analysis)
+
+        return jsonify(result)
+
+    except Exception as error:
+
+        return jsonify({
+
+            "error": str(error)
+
+        }), 500
+    
 if __name__ == "__main__":
-    logger.info("CyberShield started successfully")
-    app.run(debug=True)
+
+    app.run(
+
+        host="0.0.0.0",
+
+        port=5000,
+
+        debug=True
+
+    )

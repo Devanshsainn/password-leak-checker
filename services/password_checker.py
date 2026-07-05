@@ -1,55 +1,184 @@
-import hashlib
-import requests
-
-from services.scoring import calculate_score, get_risk
-
-API_URL = "https://api.pwnedpasswords.com/range/"
+import math
+import re
 
 
-def check_password(password):
-    """
-    Checks whether a password has appeared in the
-    Have I Been Pwned database using the k-anonymity model.
-    """
+COMMON_PASSWORDS = {
+    "password",
+    "password123",
+    "123456",
+    "12345678",
+    "123456789",
+    "qwerty",
+    "admin",
+    "welcome",
+    "letmein",
+    "abc123"
+}
 
-    sha1_hash = hashlib.sha1(
-        password.encode("utf-8")
-    ).hexdigest().upper()
 
-    prefix = sha1_hash[:5]
-    suffix = sha1_hash[5:]
+def calculate_entropy(password):
 
-    response = requests.get(
-        API_URL + prefix,
-        timeout=10
-    )
+    charset = 0
 
-    if response.status_code != 200:
-        raise Exception("HIBP API unavailable")
+    if re.search(r"[a-z]", password):
+        charset += 26
 
-    hashes = (
-        line.split(":")
-        for line in response.text.splitlines()
-    )
+    if re.search(r"[A-Z]", password):
+        charset += 26
 
-    for h, count in hashes:
+    if re.search(r"\d", password):
+        charset += 10
 
-        if h == suffix:
+    if re.search(r"[^A-Za-z0-9]", password):
+        charset += 32
 
-            score = calculate_score(password, True)
+    if charset == 0:
+        return 0
 
-            return {
-                "breached": True,
-                "count": int(count),
-                "risk": get_risk(score),
-                "score": score
-            }
+    return round(len(password) * math.log2(charset), 2)
 
-    score = calculate_score(password, False)
+
+def has_sequential_characters(password):
+
+    password = password.lower()
+
+    sequences = [
+
+        "abcdefghijklmnopqrstuvwxyz",
+
+        "0123456789",
+
+        "qwertyuiop",
+
+        "asdfghjkl",
+
+        "zxcvbnm"
+
+    ]
+
+    for sequence in sequences:
+
+        for index in range(len(sequence) - 2):
+
+            part = sequence[index:index + 3]
+
+            if part in password:
+                return True
+
+    return False
+
+
+def has_repeated_characters(password):
+
+    return bool(re.search(r"(.)\1{2,}", password))
+
+
+def analyze_password(password):
+
+    uppercase = len(re.findall(r"[A-Z]", password))
+
+    lowercase = len(re.findall(r"[a-z]", password))
+
+    numbers = len(re.findall(r"\d", password))
+
+    symbols = len(re.findall(r"[^A-Za-z0-9]", password))
+
+    entropy = calculate_entropy(password)
+
+    recommendations = []
+
+    checks = []
+    if len(password) >= 12:
+
+        checks.append("✓ Minimum 12 characters")
+
+    else:
+
+        checks.append("✗ Password should contain at least 12 characters")
+        recommendations.append("Increase the password length to at least 12 characters.")
+
+    if uppercase:
+
+        checks.append("✓ Contains uppercase letters")
+
+    else:
+
+        checks.append("✗ Missing uppercase letters")
+        recommendations.append("Add at least one uppercase letter.")
+
+    if lowercase:
+
+        checks.append("✓ Contains lowercase letters")
+
+    else:
+
+        checks.append("✗ Missing lowercase letters")
+        recommendations.append("Add at least one lowercase letter.")
+
+    if numbers:
+
+        checks.append("✓ Contains numbers")
+
+    else:
+
+        checks.append("✗ Missing numbers")
+        recommendations.append("Include one or more numeric digits.")
+
+    if symbols:
+
+        checks.append("✓ Contains special characters")
+
+    else:
+
+        checks.append("✗ Missing special characters")
+        recommendations.append("Use special characters such as ! @ # $ % & *.")
+
+    if password.lower() in COMMON_PASSWORDS:
+
+        recommendations.append("Avoid using common or easily guessed passwords.")
+
+    if has_sequential_characters(password):
+
+        recommendations.append("Avoid sequential patterns such as abc, 123 or qwerty.")
+
+    if has_repeated_characters(password):
+
+        recommendations.append("Avoid repeating the same character multiple times.")
+
+    breached = password.lower() in COMMON_PASSWORDS
 
     return {
-        "breached": False,
-        "count": 0,
-        "risk": get_risk(score),
-        "score": score
+
+        "password": password,
+
+        "length": len(password),
+
+        "uppercase": uppercase,
+
+        "lowercase": lowercase,
+
+        "numbers": numbers,
+
+        "symbols": symbols,
+
+        "entropy": entropy,
+
+        "checks": checks,
+
+        "recommendations": recommendations,
+
+        "breached": breached,
+
+        "character_counts": {
+
+            "uppercase": uppercase,
+
+            "lowercase": lowercase,
+
+            "numbers": numbers,
+
+            "symbols": symbols
+
+        }
+
     }

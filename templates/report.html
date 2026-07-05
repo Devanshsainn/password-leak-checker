@@ -1,121 +1,279 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>CyberShield Report</title>
+    <title>CyberShield v2 | Security Report</title>
 
-<link rel="stylesheet"
-href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
 
 </head>
 
 <body>
 
-<div class="container">
+<div class="background-grid"></div>
 
-<div class="card">
+<header class="navbar">
 
-<h1>🛡 CyberShield Report</h1>
+    <div class="logo">
 
-<h2>Overall Security Score</h2>
+        <span class="logo-icon">🛡️</span>
 
-<div class="progress">
+        <div>
 
-<div class="progress">
-    <div
-        id="reportScoreBar"
-        data-score="{{ result.score }}">
+            <h2>CyberShield</h2>
+
+            <p>Password Security Analyzer</p>
+
+        </div>
+
     </div>
-</div>
 
-</div>
+    <nav>
 
-<h2>{{ result.score }}/100</h2>
+        <a href="/">Home</a>
+        <a href="#overview">Overview</a>
+        <a href="#recommendations">Recommendations</a>
 
-<hr>
+    </nav>
 
-<h2>Risk Level</h2>
+</header>
 
-{% if result.risk=="Low" %}
+<main class="report-container">
 
-<p style="color:#22c55e;font-size:22px;">
-🟢 LOW
-</p>
+    <section id="overview" class="glass-card score-card">
 
-{% else %}
+        <h1>Password Security Report</h1>
 
-<p style="color:#ef4444;font-size:22px;">
-🔴 HIGH
-</p>
+        <p>
 
-{% endif %}
+            Your password has been analyzed using multiple
+            cybersecurity rules and password-strength metrics.
 
-<hr>
+        </p>
 
-<h2>Password Status</h2>
+        <div
+            id="scoreCircle"
+            class="score-circle"
+        >
 
-{% if result.breached %}
+            --
 
-<p style="color:#ef4444;">
-❌ Found in
-<strong>{{ result.count }}</strong>
-known breaches
-</p>
+        </div>
 
-{% else %}
+        <h2 id="strengthText">
 
-<p style="color:#22c55e;">
-✅ Not found in any known breach
-</p>
+            Calculating...
 
-{% endif %}
+        </h2>
 
-<hr>
+    </section>
 
-<h2>Recommendations</h2>
+    <br>
 
-<ul style="text-align:left;line-height:2;">
+    <section class="report-grid">
 
-{% if result.breached %}
+        <div class="glass-card info-card">
 
-<li>Generate a new password immediately.</li>
+            <h3>Security Overview</h3>
 
-<li>Do not reuse leaked passwords.</li>
+            <ul>
 
-<li>Enable Multi-Factor Authentication (MFA).</li>
+                <li>
 
-{% else %}
+                    <strong>Security Score:</strong>
 
-<li>Your password was not found in known breaches.</li>
+                    <span id="scoreValue">--</span>
 
-<li>Continue using unique passwords for each account.</li>
+                </li>
 
-<li>Consider a password manager.</li>
+                <li>
 
-{% endif %}
+                    <strong>Password Strength:</strong>
 
-</ul>
+                    <span id="strengthValue">--</span>
 
-<br>
+                </li>
 
-<a href="/">
+                <li>
 
-<button class="primary-btn">
+                    <strong>Password Length:</strong>
 
-Check Another Password
+                    <span id="passwordLength">--</span>
 
-</button>
+                </li>
 
-</a>
+                <li>
 
-</div>
+                    <strong>Estimated Entropy:</strong>
 
-</div>
+                    <span id="entropyValue">--</span>
+
+                </li>
+
+                <li>
+
+                    <strong>Estimated Crack Time:</strong>
+
+                    <span id="crackTime">--</span>
+
+                </li>
+
+                <li>
+
+                    <strong>Breached Password:</strong>
+
+                    <span id="breachStatus">Checking...</span>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+        <div class="glass-card info-card">
+
+            <h3>Security Checklist</h3>
+
+            <ul id="checksList">
+
+            </ul>
+
+        </div>
+
+    </section>
+
+    <br>
+
+    <section
+        id="recommendations"
+        class="glass-card info-card"
+    >
+
+        <h3>
+
+            Security Recommendations
+
+        </h3>
+
+        <ul id="recommendationList">
+        </ul>
+
+    </section>
+
+    <br>
+
+    <section class="report-grid">
+
+        <div class="glass-card info-card">
+
+            <h3>Password Statistics</h3>
+
+            <ul>
+
+                <li>
+
+                    <strong>Uppercase Letters:</strong>
+
+                    <span id="uppercaseCount">--</span>
+
+                </li>
+
+                <li>
+
+                    <strong>Lowercase Letters:</strong>
+
+                    <span id="lowercaseCount">--</span>
+
+                </li>
+
+                <li>
+
+                    <strong>Numbers:</strong>
+
+                    <span id="numberCount">--</span>
+
+                </li>
+
+                <li>
+
+                    <strong>Special Characters:</strong>
+
+                    <span id="symbolCount">--</span>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+        <div class="glass-card info-card">
+
+            <h3>Security Verdict</h3>
+
+            <p id="securityVerdict">
+
+                Your password analysis summary will appear here after
+                the report data is loaded.
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <br>
+
+    <div class="text-center">
+
+        <a
+            href="/"
+            class="primary-btn"
+        >
+
+            Analyze Another Password
+
+        </a>
+
+    </div>
+
+</main>
+
+<footer>
+
+    <div class="footer-content">
+
+        <h3>CyberShield v2</h3>
+
+        <p>
+
+            Strengthen your passwords. Protect your digital identity.
+
+        </p>
+
+        <p class="copyright">
+
+            © 2026 CyberShield v2. All Rights Reserved.
+
+        </p>
+
+    </div>
+
+</footer>
+
+<script src="{{ url_for('static', filename='js/report.js') }}"></script>
 
 </body>
+
 </html>

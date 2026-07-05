@@ -3,136 +3,367 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CyberShield - Password Security Analyzer</title>
+    <title>CyberShield v2 | Password Security Analyzer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-<div class="container">
+<div class="background-grid"></div>
 
-    <header>
-        <h1>🛡 CyberShield</h1>
+<header class="navbar">
+
+    <div class="logo">
+
+        <span class="logo-icon">🛡️</span>
+
+        <div>
+
+            <h2>CyberShield</h2>
+
+            <p>Password Security Analyzer</p>
+
+        </div>
+
+    </div>
+
+    <nav>
+
+        <a href="#features">Features</a>
+
+        <a href="#about">About</a>
+
+        <a href="https://github.com/" target="_blank">GitHub</a>
+
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <div class="hero-left">
+
+        <span class="badge">
+            Cybersecurity • Password Analysis • Strength Scoring
+        </span>
+
+        <h1>
+
+            Build Stronger Passwords
+
+            <span>Before Hackers Break Them.</span>
+
+        </h1>
+
         <p>
-            Analyze password strength and check whether your password has appeared
-            in known data breaches using the Have I Been Pwned API.
+
+            CyberShield analyzes password strength,
+            estimates resistance against attacks,
+            detects common weaknesses,
+            checks leaked-password databases,
+            and provides personalized recommendations.
+
         </p>
-    </header>
 
-    <!-- Password Checker -->
+        <div class="hero-buttons">
 
-    <div class="card">
+            <button id="scrollButton" class="primary-btn">
 
-        <h2>Password Leak Checker</h2>
+                Analyze Password
 
-        <form action="/check" method="POST">
+            </button>
 
-            <div class="password-box">
+            <a href="#features" class="secondary-btn">
+
+                Learn More
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-right">
+
+        <div class="glass-card hero-card">
+
+            <div class="shield-circle">
+
+                🛡️
+
+            </div>
+
+            <h3>CyberShield Scanner</h3>
+
+            <p>
+
+                Intelligent password analysis powered by
+                Python, Flask and cybersecurity best practices.
+
+            </p>
+
+            <div class="mini-stats">
+
+                <div>
+
+                    <h2>100+</h2>
+
+                    <span>Security Rules</span>
+
+                </div>
+
+                <div>
+
+                    <h2>Real-Time</h2>
+
+                    <span>Analysis</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="scanner" class="scanner-section">
+
+    <div class="glass-card scanner-card">
+
+        <h2>Password Security Scanner</h2>
+
+        <p>
+
+            Enter your password below.
+            Nothing is stored permanently.
+
+        </p>
+
+        <form id="passwordForm">
+
+            <div class="input-group">
 
                 <input
-                    type="password"
                     id="password"
-                    name="password"
-                    placeholder="Enter your password"
-                    required>
+                    type="password"
+                    placeholder="Enter your password..."
+                    autocomplete="off"
+                    required
+                >
 
                 <button
                     type="button"
-                    id="togglePassword">
+                    id="togglePassword"
+                >
+
                     👁
+
                 </button>
 
             </div>
 
+            <div class="strength-wrapper">
+
+                <div class="strength-bar">
+
+                    <div id="strengthFill"></div>
+
+                </div>
+
+                <div class="strength-info">
+
+                    <span id="strengthLabel">
+
+                        Waiting...
+
+                    </span>
+
+                    <span id="strengthPercent">
+
+                        0%
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="live-checks">
+
+                <div id="lengthCheck">❌ Minimum 12 characters</div>
+
+                <div id="upperCheck">❌ Uppercase Letter</div>
+
+                <div id="lowerCheck">❌ Lowercase Letter</div>
+
+                <div id="numberCheck">❌ Number</div>
+
+                <div id="symbolCheck">❌ Special Character</div>
+
+            </div>
+
             <button
-                class="primary-btn"
-                type="submit">
-                Check Password
+                type="submit"
+                class="analyze-btn"
+            >
+
+                Analyze Password
+
             </button>
 
         </form>
 
     </div>
 
-    <!-- Password Strength -->
+</section>
 
-    <div class="card">
+<section id="features" class="features">
 
-        <h2>Password Strength</h2>
+    <h2>Features</h2>
 
-        <div class="progress">
+    <div class="feature-grid">
 
-            <div id="strengthMeter"></div>
+        <div class="glass-card feature-card">
+
+            <div class="feature-icon">
+
+                🔐
+
+            </div>
+
+            <h3>Password Strength</h3>
+
+            <p>
+
+                Detects weak, medium,
+                strong and highly secure passwords
+                using multiple security metrics.
+
+            </p>
 
         </div>
 
-        <h3 id="strengthText">No Password</h3>
+        <div class="glass-card feature-card">
 
-        <div class="checklist">
+            <div class="feature-icon">
 
-            <p id="length">❌ 12+ Characters</p>
-            <p id="upper">❌ Uppercase Letter</p>
-            <p id="lower">❌ Lowercase Letter</p>
-            <p id="number">❌ Number</p>
-            <p id="symbol">❌ Special Character</p>
+                ⚡
+
+            </div>
+
+            <h3>Instant Analysis</h3>
+
+            <p>
+
+                Get immediate feedback while typing
+                with a live strength indicator.
+
+            </p>
+
+        </div>
+
+        <div class="glass-card feature-card">
+
+            <div class="feature-icon">
+
+                🧠
+
+            </div>
+
+            <h3>Smart Suggestions</h3>
+
+            <p>
+
+                Personalized recommendations
+                to improve password security.
+
+            </p>
+
+        </div>
+                <div class="glass-card feature-card">
+
+            <div class="feature-icon">
+
+                📊
+
+            </div>
+
+            <h3>Detailed Report</h3>
+
+            <p>
+
+                View an overall security score,
+                password complexity, estimated crack time,
+                and actionable security recommendations.
+
+            </p>
 
         </div>
 
     </div>
 
-    <!-- Password Generator -->
+</section>
 
-    <div class="card">
+<section id="about" class="about">
 
-        <h2>Secure Password Generator</h2>
+    <div class="glass-card about-card">
 
-        <div class="generator">
+        <h2>About CyberShield</h2>
 
-            <label>Password Length</label>
+        <p>
 
-            <input
-                id="lengthInput"
-                type="number"
-                value="16"
-                min="8"
-                max="32">
+            CyberShield v2 is an educational cybersecurity project built
+            using Python, Flask, HTML, CSS and JavaScript. Its purpose is
+            to help users understand password security through real-time
+            analysis, visual feedback and practical recommendations.
 
-            <button
-                class="primary-btn"
-                type="button"
-                id="generateBtn">
+        </p>
 
-                Generate Password
+        <p>
 
-            </button>
+            This project demonstrates modern web development practices,
+            clean UI design and secure coding concepts while providing an
+            interactive password analysis experience.
 
-        </div>
-
-        <div class="generatedPassword">
-
-            <input
-                type="text"
-                id="generatedPassword"
-                readonly>
-
-            <button
-                type="button"
-                id="copyBtn">
-
-                Copy
-
-            </button>
-
-        </div>
+        </p>
 
     </div>
 
-</div>
+</section>
 
-<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+<footer>
+
+    <div class="footer-content">
+
+        <h3>CyberShield v2</h3>
+
+        <p>
+
+            Built for learning cybersecurity,
+            password security awareness,
+            and secure authentication practices.
+
+        </p>
+
+        <p class="copyright">
+
+            © 2026 CyberShield v2. All Rights Reserved.
+
+        </p>
+
+    </div>
+
+</footer>
+
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
 
 </body>
 </html>

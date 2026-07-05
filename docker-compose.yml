@@ -1,0 +1,14 @@
+version: "3.9"
+
+services:
+
+  cybershield:
+
+    build: .
+
+    container_name: cybershield
+
+    ports:
+      - "5000:5000"
+
+    restart: unless-stopped
