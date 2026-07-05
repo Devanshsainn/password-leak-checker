@@ -173,19 +173,51 @@ Every push automatically:
 
 ## 📸 Screenshots
 
-Create a folder named:
+### 🏠 Home Page
 
-```
-screenshots/
-```
+The landing page of CyberShield v2 where users can enter a password and view live strength analysis.
 
-Recommended screenshots:
+![Home Page](docs/screenshots/home-page.png)
 
-- Home page
-- Password analysis
-- Security report
-- Docker running
-- GitHub Actions success
+---
+
+### ✨ Features
+
+Overview of CyberShield's core features, including real-time analysis, entropy calculation, and security recommendations.
+
+![Features](docs/screenshots/features.png)
+
+---
+
+### 🔍 Password Analysis
+
+Live password strength analysis with dynamic scoring and validation checks.
+
+![Password Analysis](docs/screenshots/password-analysis.png)
+
+---
+
+### 📊 Security Report
+
+Comprehensive security report displaying the password score, entropy, estimated crack time, and personalized recommendations.
+
+![Security Report](docs/screenshots/report-page.png)
+
+---
+
+### 🐳 Docker Support
+
+CyberShield running successfully inside a Docker container.
+
+![Docker Running](docs/screenshots/docker-running.png)
+
+---
+
+### ✅ GitHub Actions
+
+Automated CI pipeline running unit tests on every push and pull request.
+
+![GitHub Actions](docs/screenshots/github-actions-success.png)
 
 ---
 
